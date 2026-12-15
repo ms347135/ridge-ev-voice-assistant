@@ -2,6 +2,7 @@
 
 A local, read-only voice assistant that answers English and Mandarin questions about a simulated electric vehicle, using Whisper speech recognition, guide retrieval, per-vehicle session memory, and deterministic routing with a Qwen2.5 intent classifier as fallback.
 
+[![CI](https://github.com/ms347135/ridge-ev-voice-assistant/actions/workflows/ci.yml/badge.svg)](https://github.com/ms347135/ridge-ev-voice-assistant/actions/workflows/ci.yml)
 ![Python 3.10](https://img.shields.io/badge/python-3.10-3776AB?logo=python&logoColor=white)
 ![Node 24](https://img.shields.io/badge/node-24-339933?logo=node.js&logoColor=white)
 ![License: MIT](https://img.shields.io/badge/license-MIT-blue)
