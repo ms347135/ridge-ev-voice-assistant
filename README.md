@@ -1,6 +1,6 @@
 # Ridge: Bilingual EV Voice Assistant
 
-A local, read-only voice assistant that answers English and Mandarin questions about a simulated electric vehicle, using Whisper speech recognition, guide retrieval, per-vehicle session memory, and deterministic routing with a Qwen2.5 intent classifier as fallback.
+A local, read-only voice assistant for questions about a simulated electric vehicle, in English or Mandarin. Whisper transcribes speech, bilingual rules route the question with a Qwen2.5 intent classifier as fallback, and answers draw on retrieved guide passages and per-vehicle session memory.
 
 [![CI](https://github.com/ms347135/ridge-ev-voice-assistant/actions/workflows/ci.yml/badge.svg)](https://github.com/ms347135/ridge-ev-voice-assistant/actions/workflows/ci.yml)
 ![Python 3.10](https://img.shields.io/badge/python-3.10-3776AB?logo=python&logoColor=white)
@@ -16,15 +16,15 @@ A local, read-only voice assistant that answers English and Mandarin questions a
 
 ## What it does
 
-Ask about battery level, range, charging, tire pressure or whether a trip distance fits the displayed range, by typing or speaking, in English or Mandarin (Simplified or Traditional input). Ridge:
+Ask about battery level, range, charging, tire pressure or whether a trip distance fits the displayed range, by typing or speaking, in English or Mandarin (Simplified or Traditional input). Ridge then:
 
-- **Transcribes speech locally** with OpenAI Whisper tiny. The browser records up to 29 s of 16 kHz audio, sends it only to the local API, and lets you review the transcript before sending. Audio is not stored.
-- **Routes the question** with bilingual rules that handle explicit requests and safety boundaries (hazards, attempts to control the car). For less explicit questions, **Qwen2.5-1.5B-Instruct** acts as a constrained classifier: one forward pass scores six letters (range, charging, tires, status, trip, unsupported) and the top intent is accepted only above a confidence threshold. The LLM never free-writes driving guidance.
-- **Calls read-only tools**: `read_vehicle` (simulated state), `search_manual` (guide retrieval) and `estimate_margin` (trip arithmetic).
-- **Retrieves guide passages** from a 4,096-dimensional hashed character n-gram index, filtered to the selected vehicle model and boosted by language and topic match.
-- **Composes the answer** from measured demo fields, arithmetic, localized templates and the retrieved excerpt, and returns the evidence, tool sequence, router prediction and an OpenTelemetry trace ID with every turn.
-- **Remembers context per vehicle**: the last 30 turns per vehicle per signed browser session, so follow-ups such as "Why?" or "为什么？" reuse the previous topic. Switching vehicles does not leak history.
-- **Reads answers aloud** using the browser's speech synthesis voice.
+- transcribes speech locally with OpenAI Whisper tiny. The browser records up to 29 s of 16 kHz audio, sends it only to the local API, and lets you review the transcript before sending. Audio is not stored.
+- routes the question with bilingual rules that handle explicit requests and safety boundaries (hazards, attempts to control the car). For less explicit questions, Qwen2.5-1.5B-Instruct acts as a constrained classifier: one forward pass scores six letters (range, charging, tires, status, trip, unsupported) and the top intent is accepted only above a confidence threshold. The LLM never free-writes driving guidance.
+- calls read-only tools: `read_vehicle` (simulated state), `search_manual` (guide retrieval) and `estimate_margin` (trip arithmetic).
+- retrieves guide passages from a 4,096-dimensional hashed character n-gram index, filtered to the selected vehicle model and boosted by language and topic match.
+- composes the answer from measured demo fields, arithmetic, localized templates and the retrieved excerpt, and returns the evidence, tool sequence, router prediction and an OpenTelemetry trace ID with every turn.
+- keeps the last 30 turns per vehicle in each signed browser session, so follow-ups such as "Why?" or "为什么？" reuse the previous topic. History from one vehicle never appears in another's conversation.
+- reads the answer aloud with the browser's speech synthesis voice.
 
 ## Architecture
 
@@ -72,7 +72,7 @@ flowchart LR
 
 Latency is measured inside the server for each turn (routing including the Qwen forward pass, retrieval and composition). It excludes speech recognition, network and playback. The first request of the run took 2.5 s while the GPU warmed up.
 
-**Read these numbers for what they are.** This is a small, local regression fixture, not an independent benchmark. The numeric check compares number strings with known values and cannot detect wrong prose or false associations; it is not a hallucination rate. The 9 / 12 raw model score shows why the rules sit in front of the classifier. Voice was checked separately with two synthetic WAV files (one English, one Mandarin) through Chrome's fake microphone, which confirms the transcript-to-answer flow but says nothing about accuracy on real microphones or accents.
+These 12 cases are a small local regression fixture, not an independent benchmark. The numeric check compares number strings with known values and cannot detect wrong prose or false associations; it is not a hallucination rate. The 9 / 12 raw model score shows why the rules sit in front of the classifier. Voice was checked separately with two synthetic WAV files (one English, one Mandarin) through Chrome's fake microphone, which confirms the transcript-to-answer flow but says nothing about accuracy on real microphones or accents.
 
 ## Quickstart
 
@@ -83,13 +83,15 @@ git clone https://github.com/ms347135/ridge-ev-voice-assistant.git
 cd ridge-ev-voice-assistant
 ```
 
-**1. Python dependencies.** Install the PyTorch build for your platform first (see [pytorch.org](https://pytorch.org/get-started/locally/)), then:
+### 1. Python dependencies
+
+Install the PyTorch build for your platform first (see [pytorch.org](https://pytorch.org/get-started/locally/)), then:
 
 ```bash
 python -m pip install -r requirements.txt
 ```
 
-**2. Models.**
+### 2. Models
 
 ```bash
 # Qwen2.5-1.5B-Instruct into the standard Hugging Face cache (~3 GB)
@@ -100,7 +102,7 @@ python scripts/download_speech.py
 
 To use a Qwen snapshot elsewhere, set `RIDGE_MODEL=/path/to/snapshot`. If either model is missing the server still starts: text questions are answered by the rules, and the microphone is disabled.
 
-**3. Build the client and start the server.**
+### 3. Build the client and start the server
 
 ```bash
 npm ci
@@ -116,7 +118,7 @@ For frontend development with hot reload, keep the server running and start Vite
 npm run dev
 ```
 
-The landing page's road film reels are not committed (they are 7–36 MB each). Without them the page shows the still artwork. To rebuild them, see [docs/footage.md](docs/footage.md).
+The landing page's road film reels are not committed (7 to 36 MB each). Without them the page shows the still artwork. To rebuild them, see [docs/footage.md](docs/footage.md).
 
 ### Configuration
 
@@ -157,8 +159,8 @@ Abbreviated. `prediction` and `score` are the raw Qwen intent and its probabilit
 
 | Method | Path | Description |
 |---|---|---|
-| `POST` | `/api/ask` | `{"question": str (1–420 chars), "car": 0–2}` → answer, evidence and diagnostics; stored in session memory |
-| `POST` | `/api/speech?lang=en\|zh` | Raw little-endian float32 mono PCM at 16 kHz (1–31 s) → `{"text": ...}` |
+| `POST` | `/api/ask` | `{"question": str (1 to 420 chars), "car": 0 to 2}` → answer, evidence and diagnostics; stored in session memory |
+| `POST` | `/api/speech?lang=en\|zh` | Raw little-endian float32 mono PCM at 16 kHz (1 to 31 s) → `{"text": ...}` |
 | `GET` | `/api/session` | Vehicles with simulated state, model runtime status, per-vehicle history, latest evaluation |
 | `DELETE` | `/api/history` | Clear all conversations for this session |
 
@@ -202,12 +204,12 @@ node scripts/contrast.cjs                                    # rendered text con
 
 ## Limitations and future work
 
-- **Simulated, read-only.** No telemetry, no vehicle control, three fixed vehicle states and seven sample passages. A real deployment would need verified manufacturer content and a live data source.
-- **Small evaluation set.** Twelve local cases cannot establish general language quality, robustness to paraphrase, or safety. A larger held-out bilingual set and real recorded speech would be the next step.
-- **Narrow answer space.** Template composition keeps answers grounded but limits coverage to the supported topics; everything else gets an explicit "no verified answer".
-- **Whisper tiny** is chosen for speed and is weaker on noisy or accented speech; larger checkpoints or streaming ASR would help.
-- **Playback** depends on the browser's installed voices, which may use a remote service in some browsers.
-- **Not production hardened.** Single worker, no authentication, no automatic retention cleanup, local-only tracing, no load testing. PostgreSQL support is implemented but was not verified locally.
+- Simulated and read-only: no telemetry, no vehicle control, three fixed vehicle states and seven sample passages. A real deployment would need verified manufacturer content and a live data source.
+- Small evaluation set: twelve local cases say nothing reliable about general language quality, paraphrases or safety. A larger held-out bilingual set and real recorded speech come next.
+- Narrow answer space: templates keep answers tied to the evidence but cover only the supported topics. Anything else gets an explicit "no verified answer".
+- Whisper tiny was chosen for speed and is weaker on noisy or accented speech. Larger checkpoints or streaming ASR would help.
+- Playback depends on the browser's installed voices, and some browsers send the text to a remote speech service.
+- Not production hardened: single worker, no authentication, no automatic retention cleanup, local-only tracing, no load testing. PostgreSQL support is implemented but was not verified locally.
 
 ## Acknowledgements
 
