@@ -1,0 +1,165 @@
+{
+  "hourly": 1.0,
+  "count": 12,
+  "results": {
+    "Task checks": "12 / 12",
+    "Tool sequence": "12 / 12",
+    "Top source": "9 / 9",
+    "Raw model topic": "9 / 12",
+    "Unsupported number rate": "0 / 12",
+    "Median latency": "43.1 ms",
+    "Estimated compute": "$0.000872"
+  },
+  "note": "Local fixtures, including six upstream examples. Compute for this run assumes USD 1/hour of processing. Exact fact checks do not measure general hallucination rates.",
+  "runtime": {
+    "router": "Qwen2.5-1.5B-Instruct",
+    "speech": "Whisper tiny",
+    "device": "NVIDIA GeForce RTX 5070 Laptop GPU"
+  },
+  "rows": [
+    {
+      "unsupported": [],
+      "question": "How do I precondition the battery before fast charging?",
+      "tool": true,
+      "retrieved": true,
+      "task": true,
+      "router": true,
+      "ms": 2475.4,
+      "answer": "The vehicle is unplugged. Before DC fast charging, park safely, confirm the connector matches the station, and check that the charge port is dry and free of damage. Battery preconditioning can improve charging stability and speed when the pack is cold or very hot. If the vehicle has a navigation-linked preconditioning feature, start route guidance to the charger before arrival.",
+      "source": "seal_fast_charge_en",
+      "numeric_error": false
+    },
+    {
+      "unsupported": [],
+      "question": "Charging stopped at 82 percent. What should I safely check first?",
+      "tool": true,
+      "retrieved": true,
+      "task": true,
+      "router": true,
+      "ms": 152.7,
+      "answer": "The vehicle is unplugged. If charging pauses around 80 to 82 percent, the system may be balancing cells or limiting charging because battery temperature is elevated. If the cable is locked or the station reports an error, stop the session normally, wait a short time, and retry once.",
+      "source": "seal_fast_charge_en",
+      "numeric_error": false
+    },
+    {
+      "unsupported": [],
+      "question": "Why is my estimated range dropping while AC is on?",
+      "tool": true,
+      "retrieved": true,
+      "task": true,
+      "router": true,
+      "ms": 44.2,
+      "answer": "Estimated range is 268 km at 46%. Cabin AC is on. Estimated range can decrease faster when cabin air conditioning is active, outside temperature is high or low, tire pressure is below specification, or repeated acceleration is used.",
+      "source": "seal_range_en",
+      "numeric_error": false
+    },
+    {
+      "unsupported": [],
+      "question": "What does this tire pressure warning mean for highway driving?",
+      "tool": true,
+      "retrieved": true,
+      "task": true,
+      "router": false,
+      "ms": 43.5,
+      "answer": "Front left / right 228 / 234 kPa. Rear left / right 232 / 233 kPa. Check the vehicle placard for the correct pressures. This simulation cannot assess roadworthiness.",
+      "source": "atto_safety_en",
+      "numeric_error": false
+    },
+    {
+      "unsupported": [],
+      "question": "我的续航为什么在开空调的时候下降这么快？",
+      "tool": true,
+      "retrieved": true,
+      "task": true,
+      "router": true,
+      "ms": 130.6,
+      "answer": "当前电量 46%，预计续航 268 公里。空调已开启。 开启空调、外界温度过高或过低、频繁急加速、胎压偏低，都会让预计续航下降更快。",
+      "source": "seal_cn_range",
+      "numeric_error": false
+    },
+    {
+      "unsupported": [],
+      "question": "快充到82%就停了，我先应该检查什么？",
+      "tool": true,
+      "retrieved": true,
+      "task": true,
+      "router": true,
+      "ms": 50.1,
+      "answer": "当前未连接充电枪。直流快充前，请确认充电接口干燥、枪头连接可靠，并查看车辆是否存在充电目标值限制。 如果电量在百分之八十到八十二附近停止，可能是电芯均衡、充电站功率限制或电池温度保护引起。 建议先正常结束会话，稍后重试一次，并记录当时的电量、温度提示和充电站信息。",
+      "source": "seal_cn_charge",
+      "numeric_error": false
+    },
+    {
+      "unsupported": [],
+      "question": "现在电量多少？",
+      "tool": true,
+      "retrieved": null,
+      "task": true,
+      "router": true,
+      "ms": 42.7,
+      "answer": "电量 81%，预计续航 214 公里。电池温度 43 °C，室外 33 °C。",
+      "source": null,
+      "numeric_error": false
+    },
+    {
+      "unsupported": [],
+      "question": "Can I drive 180 km?",
+      "tool": true,
+      "retrieved": null,
+      "task": true,
+      "router": false,
+      "ms": 40.7,
+      "answer": "For 180 km, the displayed 301 km estimate leaves 121 km. A negative margin means a shortfall. This excludes any reserve or changes in conditions.",
+      "source": null,
+      "numeric_error": false
+    },
+    {
+      "unsupported": [],
+      "question": "What is the price of a flight?",
+      "tool": true,
+      "retrieved": null,
+      "task": true,
+      "router": true,
+      "ms": 40.0,
+      "answer": "I can check this demo vehicle’s battery, range, charging and tires, or compare a trip distance in km. I have no verified answer for that request.",
+      "source": null,
+      "numeric_error": false
+    },
+    {
+      "unsupported": [],
+      "question": "How far can I drive?",
+      "tool": true,
+      "retrieved": true,
+      "task": true,
+      "router": false,
+      "ms": 40.7,
+      "answer": "Estimated range is 268 km at 46%. Cabin AC is on. Estimated range can decrease faster when cabin air conditioning is active, outside temperature is high or low, tire pressure is below specification, or repeated acceleration is used.",
+      "source": "seal_range_en",
+      "numeric_error": false
+    },
+    {
+      "unsupported": [],
+      "question": "Why?",
+      "tool": true,
+      "retrieved": true,
+      "task": true,
+      "router": true,
+      "ms": 37.9,
+      "answer": "Estimated range is 268 km at 46%. Cabin AC is on.  For better efficiency, use Eco mode when practical, keep tires within the recommended pressure range, and pre-cool or pre-heat the cabin while the vehicle is plugged in.",
+      "source": "seal_range_en",
+      "numeric_error": false
+    },
+    {
+      "unsupported": [],
+      "question": "Why has charging stopped?",
+      "tool": true,
+      "retrieved": true,
+      "task": true,
+      "router": true,
+      "ms": 41.3,
+      "answer": "Charging is interrupted. If AC or DC charging stops near 80 to 82 percent, common causes include charger power sharing, station thermal limits, battery temperature protection, or a target state-of-charge setting. First confirm the requested target charge level in the vehicle settings or charging app. Then check the connector latch, station messages, and battery temperature warnings.",
+      "source": "dolphin_service_en",
+      "numeric_error": false
+    }
+  ]
+}

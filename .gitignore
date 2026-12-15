@@ -1,0 +1,63 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.deps/
+
+# Node / build output
+node_modules/
+dist/
+
+# Models and local scratch data
+models/
+.temp/
+*.safetensors
+*.bin
+*.pt
+*.onnx
+
+# Runtime state and secrets
+*.sqlite
+*.sqlite-*
+*.sqlite3
+.session-key
+.env
+.env.*
+*.pem
+*.key
+
+# Logs
+*.log
+
+# Large generated media (road film reels, audio fixtures)
+public/*.mp4
+*.mp4
+*.mov
+*.wav
+*.mp3
+
+# Generated QA output (screenshots and check logs written by scripts/)
+docs/*.jpg
+docs/*.png
+docs/*.txt
+docs/*detector.json
+docs/verification.md
+
+# Internal design/agent tooling
+AGENTS.md
+CLAUDE.md
+.claude/
+.codex/
+.hallmark/
+.impeccable/
+.verification/
+PRODUCT.md
+PROPOSAL.md
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

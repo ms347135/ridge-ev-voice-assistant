@@ -1,0 +1,941 @@
+/* Hallmark v2.0.0 | Ridge | full-bleed EV photograph and voice workspace */
+/* Critique: one question leads the instrument view, evidence stays with the answer. */
+:root {
+  --scrim: rgb(27 16 8 / 0.82);
+  --shadow: rgb(45 29 3 / 0.06);
+  --veil: rgb(20 15 8 / 0.45);
+  --ink: #231e18;
+  --sand: #faf8f4;
+  --white: #fffefa;
+  --quiet: #635d53;
+  --line: #dcd6cb;
+  --rust: #9d3a17;
+  --sky: #ecd8c5;
+  --face: Figtree, system-ui, sans-serif;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+body {
+  margin: 0;
+  background: var(--sand);
+}
+#ridge {
+  font: 400 1rem/1.52 var(--face);
+  color: var(--ink);
+  min-height: 100svh;
+  font-variant-numeric: tabular-nums;
+}
+#ridge * {
+  box-sizing: border-box;
+  min-width: 0;
+}
+#ridge :is(h1, h2, p, figure, dl, dd, blockquote) {
+  color: inherit;
+  margin: 0;
+}
+#ridge :is(a, button, input, select, summary) {
+  font: inherit;
+  color: inherit;
+}
+#ridge a {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+#ridge button,
+#ridge select,
+#ridge summary {
+  cursor: pointer;
+}
+#ridge :where(button:not(.astryx-button)) {
+  background: none;
+  border: none;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+#ridge :where(button, a, select, summary) {
+  min-height: 44px;
+}
+#ridge :focus-visible {
+  outline: 3px solid var(--rust);
+  outline-offset: 4px;
+}
+#ridge :disabled {
+  color: var(--quiet);
+  background-color: var(--line);
+  cursor: default;
+}
+#ridge ::selection {
+  background: var(--film-ink);
+  color: var(--ink);
+}
+#ridge nav,
+.land footer {
+  display: flex;
+  align-items: center;
+  gap: clamp(1.2rem, 3vw, 3rem);
+  padding: 0 max(5vw, (100vw - 92rem)/2);
+  height: 5.5rem;
+  position: relative;
+  z-index: 2;
+  font-weight: 540;
+}
+#ridge nav .logo {
+  font-weight: 690;
+  letter-spacing: -0.04em;
+  font-size: 1.85rem;
+  gap: 0.38rem;
+  margin-right: auto;
+}
+#ridge .lang {
+  border: 1px solid currentColor;
+  border-radius: 4rem;
+  padding: 0 0.9rem;
+  font-size: 0.88rem;
+  min-height: 40px;
+}
+#ridge nav a[aria-current],
+#ridge nav a:hover,
+#ridge nav button:hover,
+.thread button:hover,
+.activity a {
+  color: var(--rust);
+}
+#ridge.home {
+  position: relative;
+  isolation: isolate;
+  background: var(--film-ink);
+  display: flex;
+  flex-direction: column;
+}
+.land picture {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.land {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.land img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 72% 55%;
+  z-index: -1;
+}
+.land header {
+  margin: clamp(2rem, 6svh, 6rem) max(6vw, (100vw - 92rem)/2) 6rem;
+}
+#ridge h1 {
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1.06;
+  text-wrap: balance;
+}
+.land h1 {
+  font-size: clamp(3.8rem, 6.55vw, 6rem);
+}
+#ridge .land header p {
+  font-size: clamp(1.08rem, 1.4vw, 1.35rem);
+  line-height: 1.4;
+  max-width: min(26em, 44vw);
+  margin: 1.25rem 0 1.8rem;
+  text-wrap: pretty;
+}
+#ridge .primary,
+#ridge .send {
+  background: var(--ink);
+  color: var(--sand);
+  border-radius: 5rem;
+  min-height: 3.4rem;
+  padding: 0 1.6rem;
+  font-weight: 560;
+  gap: 1.3rem;
+}
+#ridge .primary:hover,
+#ridge .send:enabled:hover {
+  background: var(--rust);
+}
+.land footer {
+  height: 5rem;
+  justify-content: space-between;
+  color: var(--white);
+  text-shadow: 0 1px 4px var(--ink);
+  background: linear-gradient(transparent, var(--scrim) 42%);
+  font-size: 0.95rem;
+}
+.land footer b {
+  font-weight: 520;
+}
+#ridge.app nav {
+  border-bottom: 1px solid var(--line);
+  height: 4.8rem;
+}
+.work {
+  display: grid;
+  grid-template-columns: minmax(16rem, 31%) 1fr;
+  max-width: 79rem;
+  margin: auto;
+  padding: 3.5rem 4vw;
+  gap: clamp(3rem, 7vw, 7rem);
+}
+.work aside {
+  align-self: start;
+}
+.work label,
+.work small,
+.work dt,
+.work .actions,
+.work .thread header p,
+.work .activity > p {
+  color: var(--quiet);
+}
+.work small {
+  font-size: 0.875rem;
+  line-height: 1.55;
+  display: block;
+  overflow-wrap: anywhere;
+}
+#ridge select {
+  display: block;
+  background: transparent;
+  color: var(--ink);
+  font-size: 1.25rem;
+  letter-spacing: -0.025em;
+  width: 100%;
+  font-weight: 600;
+  border: 0;
+  padding: 0;
+}
+.work figure {
+  overflow: hidden;
+  margin-top: 1rem !important;
+  border-radius: 1rem;
+}
+.work figure svg {
+  display: block;
+  width: 100%;
+  max-width: 22rem;
+  margin: 0 auto;
+}
+#ridge dl {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  margin: 1.1rem 0;
+}
+.work :is(dt, dd) {
+  border-bottom: 1px solid var(--line);
+  padding: 0.75rem 0;
+}
+.work dd {
+  text-align: right;
+  font-weight: 590;
+}
+.chat {
+  display: flex;
+  flex-direction: column;
+  height: max(33rem, calc(100dvh - 11.8rem));
+  gap: 1rem;
+}
+.thread {
+  flex: 1;
+  overflow: auto;
+  padding: 0 0.5rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+  overflow-wrap: anywhere;
+}
+.thread header {
+  max-width: 33rem;
+  margin: clamp(0.75rem, 5vh, 5rem) auto 0;
+}
+.thread header > svg {
+  color: var(--rust);
+  margin-bottom: 1.35rem;
+}
+.work h1 {
+  font-size: clamp(2.2rem, 3.3vw, 3.35rem);
+}
+#ridge .thread header p {
+  margin: 1rem 0 1.5rem;
+}
+#ridge .thread header button {
+  width: 100%;
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  min-height: 3.55rem;
+}
+#ridge .thread header button:hover,
+#ridge .actions button:hover {
+  color: var(--rust);
+}
+#ridge form {
+  display: flex;
+  gap: 0.65rem;
+  padding: 0.7rem;
+  align-items: center;
+  border-radius: 3rem;
+  background: var(--white);
+  border: 1px solid var(--line);
+  box-shadow: 0 5px 20px var(--shadow);
+}
+#ridge form:focus-within {
+  border-color: var(--rust);
+}
+#ridge input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  outline: none;
+  height: 2.75rem;
+}
+#ridge input::placeholder {
+  color: var(--quiet);
+}
+#ridge .send,
+#ridge .mic {
+  width: 3rem;
+  height: 3rem;
+  min-height: 3rem;
+  padding: 0;
+}
+#ridge .mic {
+  color: var(--rust);
+}
+#ridge .mic svg {
+  width: 1.85rem;
+}
+#ridge .mic[aria-pressed="true"] {
+  background: var(--rust);
+  color: var(--white);
+  border-radius: 50%;
+}
+.chat > small {
+  text-align: center;
+}
+#ridge article {
+  padding: 1.3rem 0;
+  border-bottom: 1px solid var(--line);
+}
+#ridge h2 {
+  font-size: 1.25rem;
+  line-height: 1.28;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin: 0.7rem 0;
+}
+#ridge article p {
+  font-size: 1.12rem;
+  line-height: 1.65;
+}
+.actions {
+  display: flex;
+  gap: 1rem;
+  font-size: 0.9rem;
+}
+#ridge summary {
+  padding: 0.65rem 0;
+  color: var(--rust);
+  overflow-wrap: anywhere;
+}
+#ridge blockquote {
+  padding: 0.8rem 1rem;
+  border-left: 2px solid var(--line);
+  font-size: 0.95rem;
+}
+#ridge cite {
+  display: block;
+  font-size: 0.8rem;
+  margin-top: 0.8rem;
+}
+.activity {
+  overflow-wrap: anywhere;
+}
+#ridge .activity > p {
+  margin: 1rem 0;
+}
+#ridge .activity details {
+  border-block-end: 1px solid var(--line);
+  padding: 0.5rem 0;
+}
+#ridge .activity h2 {
+  margin-top: 2rem;
+}
+#ridge .activity > button {
+  margin-top: 2rem;
+  padding: 0.5rem 1rem;
+}
+#ridge dialog {
+  margin: auto;
+  background: var(--sand);
+  border: 0;
+  border-radius: 1rem;
+  padding: 2rem;
+  max-width: 90vw;
+}
+#ridge dialog::backdrop {
+  background: var(--veil);
+}
+#ridge dialog button {
+  margin-right: 2rem;
+  color: var(--rust);
+}
+#ridge [role="alert"] {
+  color: var(--rust);
+}
+@media (prefers-reduced-motion: no-preference) {
+  #ridge :is(a, button) {
+    transition:
+      transform 160ms var(--ease),
+      color 160ms var(--ease),
+      background-color 160ms var(--ease);
+  }
+  #ridge :is(a, button:enabled):active {
+    transform: scale(0.97);
+  }
+  #ridge article:last-of-type {
+    animation: appear 0.23s var(--ease);
+  }
+  @keyframes appear {
+    from {
+      opacity: 0.55;
+      transform: translateY(5px);
+    }
+  }
+}
+@media (max-aspect-ratio: 6/5) {
+  .land img {
+    height: 74%;
+    top: auto;
+    object-position: 76% bottom;
+    mask-image: linear-gradient(transparent, black 23%);
+  }
+  .land header {
+    margin-top: 5vh;
+  }
+  #ridge .land header p {
+    max-width: 26rem;
+  }
+}
+@media (max-width: 760px) {
+  #ridge nav,
+  #ridge.app nav {
+    height: 4.3rem;
+    gap: 1rem;
+    font-size: 0.9rem;
+    padding: 0 4vw;
+  }
+  #ridge nav .logo {
+    font-size: 1.4rem;
+    gap: 0.2rem;
+  }
+  .logo svg {
+    width: 1.8rem;
+  }
+  #ridge .lang {
+    padding: 0 0.65rem;
+  }
+  .land header {
+    margin: 3rem 5vw 10rem;
+  }
+  .land h1 {
+    font-size: clamp(2.5rem, 10vw, 4.5rem);
+  }
+  #ridge .land header p {
+    font-size: 1.04rem;
+    max-width: 23rem;
+  }
+  .land img {
+    height: 65%;
+    top: auto;
+    object-position: 76% bottom;
+    mask-image: linear-gradient(transparent, black 22%);
+  }
+  .land footer {
+    font-size: 0.83rem;
+    gap: 0;
+  }
+  .work {
+    display: block;
+    padding: 1.2rem 5vw;
+  }
+  .work aside figure,
+  .work aside small,
+  .work aside dl :is(dt, dd):nth-child(n + 5) {
+    display: none;
+  }
+  #ridge .work aside dl {
+    display: flex;
+    gap: 0.45rem;
+    margin: 0;
+    font-size: 0.9rem;
+  }
+  .work aside dt:nth-child(3) {
+    margin-left: auto;
+  }
+  .work aside :is(dt, dd) {
+    border: 0;
+    padding: 0.3rem 0;
+  }
+  .work aside {
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 0.5rem;
+    margin-bottom: 0.9rem;
+  }
+  #ridge select {
+    font-size: 1.12rem;
+  }
+  .chat {
+    height: max(28rem, calc(100dvh - 16rem));
+    gap: 0.6rem;
+  }
+  .thread header {
+    margin: 0.75rem auto;
+  }
+  .thread header > svg {
+    display: none;
+  }
+  #ridge .thread header p {
+    margin: 0.65rem 0;
+  }
+  #ridge .thread header button {
+    min-height: 3rem;
+  }
+  .work h1 {
+    font-size: 2rem;
+  }
+  #ridge form {
+    padding: 0.4rem;
+    gap: 0.25rem;
+  }
+  .chat > small {
+    font-size: 0.81rem;
+  }
+}
+@media (max-width: 375px) {
+  #ridge nav,
+  #ridge.app nav {
+    gap: 0.62rem;
+    font-size: 0.83rem;
+  }
+  .land footer b {
+    display: none;
+  }
+  .land footer {
+    justify-content: flex-end;
+  }
+  .work aside dt {
+    font-size: 0.8rem;
+  }
+}
+@media (max-aspect-ratio: 4/5) {
+  .land img {
+    height: 100%;
+    object-position: 50% 87%;
+    mask-image: none;
+  }
+  .land header {
+    margin-top: clamp(1.4rem, 6vh, 4rem);
+  }
+}
+@media (min-aspect-ratio: 2/1) {
+  .land img {
+    object-position: 70% 80%;
+  }
+  .land header {
+    margin-top: 1rem;
+  }
+  .land h1 {
+    font-size: 4.6rem;
+  }
+}
+
+#ridge input:focus-visible {
+  outline: none;
+}
+#ridge form:has(input:focus-visible) {
+  outline: 2px solid var(--rust);
+  outline-offset: 2px;
+}
+#ridge .summary {
+  margin-top: 1.5rem;
+  padding: 1rem 0;
+  border-top: 1px solid var(--line);
+}
+#ridge .summary b {
+  white-space: nowrap;
+}
+#ridge .summary details p {
+  font-size: 0.9rem;
+  color: var(--quiet);
+}
+
+#ridge .send:disabled,
+#ridge .mic:disabled {
+  background: var(--line);
+  color: var(--quiet);
+  cursor: not-allowed;
+  border-radius: 50%;
+}
+#ridge .land footer :focus-visible {
+  outline-color: var(--sand);
+}
+/* The photograph remains underneath until a decoded frame is ready. */
+:root {
+  --film-shade: rgb(12 17 19 / 0.61);
+  --film-top: rgb(12 17 19 / 0.68);
+  --film-bottom: rgb(13 16 17 / 0.82);
+  --film-track: rgb(255 255 255 / 0.44);
+  --film-ink: #191b1c;
+  --film-glint: rgb(255 255 255 / 0.16);
+}
+#ridge.home {
+  color: var(--white);
+  background: var(--film-ink);
+}
+#ridge.home nav :is(button, a):hover {
+  color: var(--white);
+  text-decoration: underline;
+  text-underline-offset: 0.36em;
+}
+#ridge.home :focus-visible {
+  outline-color: var(--white);
+}
+#ridge:focus {
+  outline: none;
+}
+.land video,
+.land::before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  object-fit: cover;
+}
+.land video {
+  z-index: -1;
+  opacity: 0;
+}
+.land video.ready {
+  opacity: 1;
+}
+.land::before {
+  content: "";
+  z-index: -1;
+  background: linear-gradient(
+    to bottom,
+    var(--film-top),
+    var(--film-shade) 34%,
+    transparent 55%,
+    transparent 72%,
+    var(--film-bottom) 100%
+  );
+}
+.land picture,
+.land video {
+  z-index: -2;
+}
+.land header {
+  margin: clamp(0.75rem, 5svh, 5rem) auto 0;
+  padding: 0 1.25rem;
+  text-align: center;
+}
+#ridge .land h1 {
+  font-weight: 500;
+  font-size: clamp(3rem, min(6vw, 10svh), 6.5rem);
+  line-height: 1.06;
+  letter-spacing: -0.045em;
+}
+#ridge .land header p {
+  font-size: clamp(1rem, 1.3vw, 1.26rem);
+  max-width: 27em;
+  line-height: 1.4;
+  margin: 0.95rem auto 0;
+  text-wrap: balance;
+}
+.launch {
+  display: flex;
+  justify-content: center;
+  margin-top: auto;
+  padding-top: 6rem;
+}
+#ridge .launch .primary {
+  justify-content: space-between;
+  min-width: 14.75rem;
+  color: var(--film-ink);
+  background: var(--white);
+  border-radius: 0.55rem;
+  min-height: 3.25rem;
+}
+#ridge .launch .primary:hover {
+  background: var(--sand);
+}
+.land footer {
+  height: clamp(5rem, 12svh, 8rem);
+  background: none;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.transport {
+  display: flex;
+  align-items: center;
+  gap: 0.12rem;
+}
+.transport output,
+.transport small {
+  font-size: 0.92rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+.transport output {
+  margin: 0 0.7rem 0 1rem;
+}
+.transport small {
+  margin-left: 0.8rem;
+}
+#ridge .playback {
+  border-radius: 50%;
+  border: 1px solid var(--film-track);
+  width: 44px;
+  height: 44px;
+  background: var(--film-glint);
+}
+#ridge .playback:hover {
+  background: var(--film-track);
+}
+#ridge .chapter {
+  position: relative;
+  width: clamp(2.75rem, 4vw, 5rem);
+  padding-inline: 2px;
+}
+.chapter i {
+  height: 3px;
+  background: var(--film-track);
+  width: 100%;
+  display: block;
+  border-radius: 2px;
+  overflow: hidden;
+}
+.chapter i::before {
+  content: "";
+  display: block;
+  height: 100%;
+  background: var(--white);
+  transform-origin: left;
+  transform: scaleX(var(--played, 0));
+}
+.chapter:hover i {
+  background: var(--white);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .land video {
+    transition: opacity 0.55s ease-out;
+  }
+  .chapter i::before {
+    transition: transform 0.24s linear;
+  }
+  .transport small {
+    animation: appear 0.24s var(--ease);
+  }
+  .launch svg,
+  .thread header button svg {
+    transition: transform 0.2s var(--ease);
+  }
+  .launch a:hover svg,
+  .thread header button:hover svg {
+    transform: translateX(0.28rem);
+  }
+  .work figure path {
+    animation: ignition 0.28s var(--ease) backwards;
+    animation-delay: calc(var(--tick) * 6ms);
+  }
+  @keyframes ignition {
+    from {
+      stroke: var(--line);
+    }
+  }
+  #ridge.app aside {
+    view-transition-name: instruments;
+  }
+  #ridge nav {
+    view-transition-name: navigation;
+  }
+  ::view-transition-old(root) {
+    animation: depart 0.25s ease-in both;
+  }
+  ::view-transition-new(root) {
+    animation: arrive 0.44s var(--ease) both;
+  }
+  ::view-transition-group(navigation),
+  ::view-transition-group(instruments) {
+    animation-duration: 0.32s;
+    animation-timing-function: var(--ease);
+  }
+  @keyframes depart {
+    to {
+      opacity: 0;
+      transform: scale(1.035);
+    }
+  }
+  @keyframes arrive {
+    from {
+      opacity: 0;
+      transform: scale(0.985) translateY(0.6rem);
+    }
+  }
+}
+@media (max-width: 760px) {
+  .land header {
+    margin-top: 5svh;
+  }
+  #ridge .land h1 {
+    font-size: clamp(2.35rem, 10.9vw, 4rem);
+  }
+  .land footer {
+    padding-inline: 4vw;
+    font-size: 0.83rem;
+  }
+  .transport small,
+  .transport output {
+    display: none;
+  }
+  #ridge .chapter {
+    width: 2.75rem;
+  }
+  .transport .playback {
+    margin-right: 0.32rem;
+  }
+  #ridge .land header p {
+    font-size: 1rem;
+    max-width: 22rem;
+  }
+  .land::before {
+    background: linear-gradient(
+      var(--film-top),
+      var(--film-shade) 32%,
+      transparent 51%,
+      transparent 65%,
+      var(--film-bottom) 96%
+    );
+  }
+}
+@media (max-width: 400px) {
+  #ridge .land footer a {
+    font-size: 0.8rem;
+    gap: 0.25rem;
+  }
+  #ridge .land footer a svg {
+    width: 1rem;
+  }
+}
+@media (max-width: 364px) {
+  #ridge .land footer a {
+    display: none;
+  }
+  .land footer {
+    justify-content: center;
+  }
+}
+@media (max-height: 560px) and (orientation: landscape) {
+  #ridge.home nav,
+  .land footer {
+    height: 3.6rem;
+  }
+  .land header {
+    margin-top: 0.25rem;
+  }
+  #ridge .land h1 {
+    font-size: 2.5rem;
+  }
+  #ridge .land header p {
+    margin-top: 0.4rem;
+    font-size: 0.9rem;
+  }
+  .launch {
+    padding-top: 2rem;
+  }
+  #ridge .launch .primary {
+    min-height: 2.8rem;
+  }
+}
+
+#ridge .transport small {
+  color: inherit;
+}
+#ridge .land header {
+  text-shadow: 0 1px 5px var(--veil);
+}
+#ridge.app nav a[aria-current] {
+  position: relative;
+}
+#ridge.app nav a[aria-current]::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  inset-inline: 0;
+  height: 2px;
+  border-radius: 1px;
+  background: currentColor;
+}
+@media (min-width: 1040px) and (min-height: 561px) {
+  .land footer {
+    margin-top: auto;
+    min-height: 6.5rem;
+  }
+  .land .launch {
+    position: absolute;
+    bottom: calc(max(6.5rem, min(12svh, 8rem)) / 2);
+    left: 50%;
+    transform: translate(-50%, 50%);
+    z-index: 3;
+    padding: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #ridge.app nav a[aria-current]::after {
+    view-transition-name: route-marker;
+  }
+  ::view-transition-group(route-marker) {
+    animation-duration: 240ms;
+    animation-timing-function: var(--ease);
+  }
+  .work aside dd {
+    animation: appear 0.21s var(--ease);
+  }
+}
+
+#ridge .quality {
+  margin-left: auto;
+  min-width: 44px;
+  color: var(--white);
+  font-size: 0.9rem;
+  letter-spacing: 0.04em;
+  font-weight: 680;
+  text-shadow: 0 1px 4px var(--ink);
+}
+#ridge .quality:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25rem;
+}
+@media (max-width: 500px) {
+  #ridge .land footer:has(.quality) a {
+    display: none;
+  }
+  .transport output {
+    display: inline;
+  }
+}
+@media (min-width: 1040px) and (max-width: 1150px) {
+  .transport small {
+    display: none;
+  }
+}

@@ -1,0 +1,4 @@
+# Ridge design system
+A quiet automotive editorial. Tesla guides the edge-to-edge photographic stage, ElevenLabs the understated wordmark and voice controls. Warm charcoal on parchment, copper for active traces. Figtree with Chinese system fallbacks. A single route-shaped waveform signature. Generous regular display type on the open sky. The car stays fully visible on phones. In the workspace the question and answer lead, with a compact vehicle instrument strip and evidence beneath each turn. Native controls, visible focus, reduced motion, no automatic sound. Simulated readings are always labeled.
+
+The landing film follows three roads in an 18-second muted loop. Typographic overlays stay fixed. Let people pause or jump to any shot. Reduced motion and save-data start on the still. The instrument cluster stays anchored between workspace views.
