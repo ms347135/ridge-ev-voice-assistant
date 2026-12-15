@@ -2,3 +2,11 @@
 *.ps1 text eol=crlf
 *.png binary
 *.webp binary
+
+# Count only the Python assistant code in GitHub's language stats;
+# the React client and browser checks stay in the repo.
+*.jsx linguist-detectable=false
+*.css linguist-detectable=false
+index.html linguist-detectable=false
+scripts/*.cjs linguist-detectable=false
+scripts/*.ps1 linguist-detectable=false
