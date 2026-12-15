@@ -12,7 +12,7 @@ A local, read-only voice assistant that answers English and Mandarin questions a
   <img src="docs/images/copilot-mandarin-mobile.jpg" alt="Ridge on a phone in Mandarin, answering a battery question for a simulated BYD Dolphin" width="25%">
 </p>
 
-> **Simulated data only.** Ridge has no connection to a real car. The three vehicle states, seven guide passages and evaluation prompts are demo fixtures from [multilingual-ev-voice-copilot](https://github.com/ms347135/multilingual-ev-voice-copilot). The guides are sample text, not manufacturer documentation. Do not use the answers for driving, charging or repair decisions.
+> **Simulated data only.** Ridge has no connection to a real car. The three vehicle states, seven guide passages and evaluation prompts are demo fixtures in [`upstream/data`](upstream/data). The guides are sample text, not manufacturer documentation. Do not use the answers for driving, charging or repair decisions.
 
 ## What it does
 
@@ -55,7 +55,7 @@ flowchart LR
 | Routing, retrieval, composition | `engine.py` | Rules first, Qwen fallback, vector search, bilingual templates, OpenTelemetry spans |
 | Model loading and inference | `inference.py` | Qwen intent scoring and Whisper transcription behind one GPU lock; falls back to rules only if models are missing |
 | Client | `main.jsx`, `RoadFilm.jsx`, `ridge.css` | React 19 + Vite; Copilot, Activity (history, runtime, evaluation) and landing views |
-| Demo data and vehicle tools | `upstream/` (git submodule) | Pinned at `c84824a` of the original project |
+| Demo data and vehicle tools | `upstream/` | Vendored from the author's earlier EV copilot prototype (commit `c84824a`) |
 
 ## Evaluation
 
@@ -79,10 +79,8 @@ Latency is measured inside the server for each turn (routing including the Qwen 
 Requirements: Python 3.10, Node 24, and ideally an NVIDIA GPU with CUDA PyTorch (CPU works, more slowly). About 3.5 GB of disk for the models.
 
 ```bash
-git clone --recursive https://github.com/ms347135/ridge-ev-voice-assistant.git
+git clone https://github.com/ms347135/ridge-ev-voice-assistant.git
 cd ridge-ev-voice-assistant
-# if you cloned without --recursive:
-git submodule update --init
 ```
 
 **1. Python dependencies.** Install the PyTorch build for your platform first (see [pytorch.org](https://pytorch.org/get-started/locally/)), then:
@@ -181,7 +179,7 @@ Vehicle index: `0` BYD Seal Dynamic Range, `1` BYD Dolphin City EV, `2` BYD Atto
 ├── tests/test_ridge.py    API tests that run without models
 ├── scripts/               Model download, media builds and Playwright browser checks
 ├── docs/                  Evaluation output, footage credits, screenshots
-└── upstream/              Submodule: original EV copilot (vehicle tools, demo data, eval prompts)
+└── upstream/              Vendored EV copilot prototype (vehicle tools, demo data, eval prompts)
 ```
 
 ## Testing
@@ -213,7 +211,7 @@ node scripts/contrast.cjs                                    # rendered text con
 
 ## Acknowledgements
 
-Vehicle tools, demo data and evaluation prompts come from [multilingual-ev-voice-copilot](https://github.com/ms347135/multilingual-ev-voice-copilot). Models: [Qwen2.5-1.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct) (Apache 2.0) and [Whisper tiny](https://huggingface.co/openai/whisper-tiny) (MIT), downloaded separately. Road footage credits and licences are listed in [docs/footage.md](docs/footage.md).
+Vehicle tools, demo data and evaluation prompts in `upstream/` come from the author's earlier EV copilot prototype, which began as the `voice_rag_openaisdk` example in [Shubhamsaboo/awesome-llm-apps](https://github.com/Shubhamsaboo/awesome-llm-apps) (Apache 2.0; see [upstream/NOTICE.md](upstream/NOTICE.md)). Everything outside `upstream/` is MIT-licensed. Models: [Qwen2.5-1.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct) (Apache 2.0) and [Whisper tiny](https://huggingface.co/openai/whisper-tiny) (MIT), downloaded separately. Road footage credits and licences are listed in [docs/footage.md](docs/footage.md).
 
 ## License
 
